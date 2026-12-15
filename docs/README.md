@@ -3,8 +3,9 @@
 | Assunto | Documento vigente |
 |---|---|
 | Requisitos | [requisitos.md](requisitos.md) |
-| Event Storming e mapa de contexto | [arquitetura-v3.md](arquitetura-v3.md) |
-| Agregados, eventos de integração, linguagem ubíqua e C4 | [arquitetura-v2.md](arquitetura-v2.md) |
+| Event Storming, core e generic domain, linguagem ubíqua | [arquitetura-v4.md](arquitetura-v4.md) |
+| Mapa de contexto | [arquitetura-v3.md](arquitetura-v3.md) |
+| Invariantes, eventos de integração e C4 | [arquitetura-v2.md](arquitetura-v2.md) |
 
 ## Decisões (ADR)
 
@@ -20,4 +21,5 @@ Todas estão com status **proposto**, aguardando a confirmação do grupo.
 ## Histórico
 
 - [arquitetura.md](arquitetura.md): versão 1
-- [arquitetura-v2.md](arquitetura-v2.md): versão 2, com o Event Storming substituído pelo da versão 3
+- [arquitetura-v2.md](arquitetura-v2.md): versão 2
+- [arquitetura-v3.md](arquitetura-v3.md): versão 3, com o Event Storming substituído pelo da versão 4
