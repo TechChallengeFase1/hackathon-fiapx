@@ -1,5 +1,7 @@
 # Arquitetura
 
+> **Versão histórica.** O que vale hoje está no [índice da documentação](README.md).
+
 Board no Miro: https://miro.com/app/board/uXjVECE_gY0=/
 
 ## DDD: contextos delimitados
