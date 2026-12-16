@@ -2,6 +2,7 @@
 package security
 
 import (
+	"crypto/rand"
 	"errors"
 	"sync"
 	"time"
@@ -24,7 +25,7 @@ type Bcrypt struct {
 // NewBcrypt usa o custo informado.
 func NewBcrypt(cost int) Bcrypt {
 	return Bcrypt{cost: cost, dummy: sync.OnceValue(func() []byte {
-		hash, _ := bcrypt.GenerateFromPassword([]byte("sem-usuario"), cost)
+		hash, _ := bcrypt.GenerateFromPassword([]byte(rand.Text()), cost)
 		return hash
 	})}
 }

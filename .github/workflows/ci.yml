@@ -17,7 +17,8 @@ jobs:
         image: postgres:17-alpine
         env:
           POSTGRES_USER: fiapx
-          POSTGRES_PASSWORD: somente-ci
+          # Banco descartável do pipeline, acessível só pelo próprio job
+          POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: fiapx
         ports: ["5432:5432"]
         options: >-
@@ -41,8 +42,6 @@ jobs:
         run: go build ./...
       - name: Testes
         run: go test -race -tags=integration -cover ./...
-        env:
-          DB_PASSWORD: somente-ci
 
   compose:
     name: Ambiente Docker Compose
