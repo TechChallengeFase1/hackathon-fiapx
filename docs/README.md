@@ -5,7 +5,9 @@
 | Requisitos | [requisitos.md](requisitos.md) |
 | Event Storming, core e generic domain, linguagem ubíqua | [arquitetura-v4.md](arquitetura-v4.md) |
 | Mapa de contexto | [arquitetura-v3.md](arquitetura-v3.md) |
-| Invariantes, eventos de integração e C4 | [arquitetura-v2.md](arquitetura-v2.md) |
+| Modelo C4 | [c4.md](c4.md) |
+| Proposta de arquitetura (RFC) | [rfc/001-arquitetura-fiapx.md](rfc/001-arquitetura-fiapx.md) |
+| Invariantes e eventos de integração | [arquitetura-v2.md](arquitetura-v2.md) |
 
 ## Decisões (ADR)
 
