@@ -1,6 +1,6 @@
 # ADR-002 Mensageria
 
-**Status:** proposto
+**Status:** aceito em 16/12/2026
 
 ## Contexto
 Picos não podem perder requisições e vários vídeos devem ser processados em paralelo.

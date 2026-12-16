@@ -11,7 +11,7 @@
 
 ## Decisões (ADR)
 
-Todas estão com status **proposto**, aguardando a confirmação do grupo.
+Todas foram **aceitas** pelo grupo em 16/12/2026.
 
 - [001 Linguagem](adr/001-linguagem.md)
 - [002 Mensageria](adr/002-mensageria.md)

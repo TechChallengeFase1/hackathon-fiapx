@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: Build e testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Formatação
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - name: Análise estática
+        run: go vet ./...
+      - name: Build
+        run: go build ./...
+      - name: Testes
+        run: go test -race -cover ./...
+
+  compose:
+    name: Ambiente Docker Compose
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Subir o ambiente e esperar os healthchecks
+        run: docker compose up -d --build --wait --wait-timeout 300
+      - name: Conferir os serviços
+        run: |
+          for port in 8081 8082 8083; do
+            curl --fail --silent --show-error "http://127.0.0.1:$port/health"
+          done
+      - name: Logs em caso de falha
+        if: failure()
+        run: docker compose logs

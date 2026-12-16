@@ -1,6 +1,6 @@
 # ADR-004 Armazenamento de arquivos
 
-**Status:** proposto
+**Status:** aceito em 16/12/2026
 
 ## Contexto
 Com várias réplicas, o disco local de um container não é visível para os outros.
