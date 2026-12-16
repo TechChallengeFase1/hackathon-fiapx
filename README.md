@@ -2,7 +2,7 @@
 
 Sistema que recebe um vídeo e devolve os frames em um ZIP. Hackathon da Fase 5 da Pós-Tech FIAP 15SOAT.
 
-> Estado atual: esqueleto dos três serviços e ambiente local (Etapa 2). As funcionalidades entram nas próximas etapas.
+> Estado atual: cadastro e login prontos (Etapa 3). O envio de vídeos entra nas próximas etapas.
 
 ## Tecnologias
 
@@ -54,6 +54,18 @@ Para mudar senhas ou portas, copie `.env.example` para `.env`.
 | Redis | localhost:6379 |
 
 Usuário padrão local: `fiapx`. A senha padrão está no `docker-compose.yml` e vale só para desenvolvimento.
+
+## API
+
+Com o ambiente no ar, o Swagger fica em http://localhost:8081/docs/.
+
+| Rota | O que faz |
+|---|---|
+| `POST /auth/register` | Cadastra com e-mail e senha |
+| `POST /auth/login` | Devolve o token JWT, válido por 1 hora |
+| `GET /auth/me` | Dados do usuário autenticado (exige `Authorization: Bearer`) |
+
+Mais em [segurança e LGPD](docs/seguranca-e-lgpd.md) e no [diagrama de sequência](docs/sequencia-autenticacao.md).
 
 ## Estrutura
 

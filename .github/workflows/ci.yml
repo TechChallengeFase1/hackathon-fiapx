@@ -12,6 +12,21 @@ jobs:
   build-test:
     name: Build e testes
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: fiapx
+          POSTGRES_PASSWORD: somente-ci
+          POSTGRES_DB: fiapx
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U fiapx" --health-interval 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-retries 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -21,11 +36,13 @@ jobs:
       - name: Formatação
         run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
       - name: Análise estática
-        run: go vet ./...
+        run: go vet -tags=integration ./...
       - name: Build
         run: go build ./...
       - name: Testes
-        run: go test -race -cover ./...
+        run: go test -race -tags=integration -cover ./...
+        env:
+          DB_PASSWORD: somente-ci
 
   compose:
     name: Ambiente Docker Compose
