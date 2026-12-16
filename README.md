@@ -60,7 +60,7 @@ Usuário padrão local: `fiapx`. A senha padrão está no `docker-compose.yml` e
 ```
 services/<serviço>/cmd         ponto de entrada
 services/<serviço>/internal    domain, usecase, adapter e infra (Clean Architecture)
-internal/platform              código comum: configuração e servidor HTTP
+internal/platform              código comum: inicialização, configuração e servidor HTTP
 docs                           requisitos, C4, RFC, ADRs e Event Storming
 ```
 
