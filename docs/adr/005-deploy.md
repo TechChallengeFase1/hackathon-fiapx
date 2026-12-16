@@ -1,6 +1,6 @@
 # ADR-005 Execução e deploy
 
-**Status:** proposto
+**Status:** aceito em 16/12/2026
 
 ## Contexto
 A entrega exige escalabilidade e CI/CD.

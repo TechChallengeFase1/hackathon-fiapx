@@ -1,6 +1,6 @@
 # ADR-006 Organização do repositório
 
-**Status:** proposto
+**Status:** aceito em 16/12/2026
 
 ## Contexto
 Três serviços, um grupo e 10 dias de prazo.

@@ -1,6 +1,6 @@
 # ADR-003 Banco de dados
 
-**Status:** proposto
+**Status:** aceito em 16/12/2026
 
 ## Contexto
 Usuários e jobs precisam ser persistidos e a listagem de status é consultada com frequência.
